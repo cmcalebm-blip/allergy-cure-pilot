@@ -112,7 +112,7 @@
 
   /* ---------- TOC ---------- */
   nav.toc{
-    position:sticky; top:0; z-index:10;
+    position:static;
     background:var(--bg); border-bottom:1px solid var(--line);
   }
   nav.toc .wrap{display:flex; flex-wrap:wrap; gap:2px 4px; padding-top:10px; padding-bottom:10px}
@@ -121,6 +121,27 @@
     padding:8px 10px; min-height:36px; display:inline-flex; align-items:center;
   }
   nav.toc a:hover{color:var(--accent); text-decoration:underline}
+  /* Desktop: the summary toggle is hidden; the links are always visible inline. */
+  nav.toc summary{display:none}
+  nav.toc .toc-links{display:flex; flex-wrap:wrap; gap:2px 4px}
+  /* Mobile: only a slim sticky "Contents" bar follows the scroll; the links
+     stay hidden until tapped, then stack vertically and collapse on jump. */
+  @media (max-width:767px){
+    nav.toc{position:sticky; top:0; z-index:10}
+    nav.toc .wrap{padding-top:0; padding-bottom:0}
+    nav.toc summary{
+      display:flex; align-items:center; justify-content:space-between;
+      list-style:none; cursor:pointer; min-height:48px;
+      font-size:14px; font-weight:600; color:var(--ink-2);
+      padding:0 4px;
+    }
+    nav.toc summary::-webkit-details-marker{display:none}
+    nav.toc summary::after{content:"▾"; font-size:13px; color:var(--ink-3)}
+    nav.toc details[open] summary::after{content:"▴"}
+    nav.toc .toc-links{display:none}
+    nav.toc details[open] .toc-links{display:flex; flex-direction:column; padding-bottom:8px}
+    nav.toc details[open] .toc-links a{min-height:40px}
+  }
 
   /* ---------- Sections ---------- */
   main{padding:12px 0 20px}
@@ -281,14 +302,19 @@
 
 <nav class="toc" aria-label="Contents">
   <div class="wrap">
-    <a href="#question">1 · The Question</a>
-    <a href="#today">2 · What Studies Show</a>
-    <a href="#lead">3 · The Plasma-Cell Trial</a>
-    <a href="#routes">4 · Investigational Approaches</a>
-    <a href="#pilot">5 · The Pilot</a>
-    <a href="#run">6 · Patient-Led, Lab-Partnered</a>
-    <a href="#partner">7 · Partnership Ask</a>
-    <a href="#references">8 · References</a>
+    <details class="toc-details">
+      <summary>Contents</summary>
+      <div class="toc-links">
+        <a href="#question">1 · The Question</a>
+        <a href="#today">2 · What Studies Show</a>
+        <a href="#lead">3 · The Plasma-Cell Trial</a>
+        <a href="#routes">4 · Investigational Approaches</a>
+        <a href="#pilot">5 · The Pilot</a>
+        <a href="#run">6 · Patient-Led, Lab-Partnered</a>
+        <a href="#partner">7 · Partnership Ask</a>
+        <a href="#references">8 · References</a>
+      </div>
+    </details>
   </div>
 </nav>
 
@@ -670,6 +696,15 @@
     <p class="fine">This is a research briefing, not medical advice. All work described is laboratory work on donated blood cells; no participant receives an experimental product, undergoes a food challenge, or changes any medication. Claims are drawn from the project documents behind this briefing; claims verified against primary sources are labeled “Verified” where they appear. Revision notes: corrected the plasma-cell framing (Route 1 targets memory B cells; only the Regeneron trial depletes plasma cells), expressed the benchmark in milligrams of food protein, softened “reprogramming” to “persistent reduction in IgE output,” added OUtMATCH Stage 3 and corrected the OIT evidence, reframed the project as patient-led and lab-partnered, and removed the public outreach log and vendor/funding details to a private tracker.</p>
   </div>
 </footer>
+<script>
+/* Collapse the mobile Contents panel after jumping to a section. */
+document.querySelectorAll('.toc-links a').forEach(function(a){
+  a.addEventListener('click', function(){
+    var d = a.closest('details');
+    if (d) d.removeAttribute('open');
+  });
+});
+</script>
 
 </body>
 </html>
