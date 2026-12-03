@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>The Allergy Cure Pilot Program — Caleb Mentzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f4f6f8;
+    --bg-card:#fbfcfd;
+    --ink:#182230;
+    --ink-2:#3d4a5c;
+    --ink-3:#66788e;
+    --line:#dde3ea;
+    --line-strong:#c3cedb;
+    --accent:#0e4d64;
+    --accent-soft:#e6f0f3;
+    --accent-ink:#0a3a4c;
+    --good:#166534;
+    --good-bg:#eaf5ec;
+    --warn:#8a5a00;
+    --warn-bg:#fdf3d7;
+    --bad:#9b2226;
+    --bad-bg:#fbecec;
+    --mono:#334155;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161f;
+      --bg-soft:#161e2a;
+      --bg-card:#151d29;
+      --ink:#e8edf3;
+      --ink-2:#b9c4d2;
+      --ink-3:#8b9bb0;
+      --line:#28344a;
+      --line-strong:#3a4a63;
+      --accent:#5fb3cc;
+      --accent-soft:#162e3a;
+      --accent-ink:#a8d8e8;
+      --good:#7bc98a;
+      --good-bg:#1a2e20;
+      --warn:#e6c25a;
+      --warn-bg:#2e2a16;
+      --bad:#f09595;
+      --bad-bg:#331d1d;
+      --mono:#a8bdd4;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  .wrap{max-width:880px; margin:0 auto; padding:0 22px}
+
+  /* ---------- Header ---------- */
+  header.doc{
+    border-bottom:3px solid var(--accent);
+    background:var(--bg-soft);
+    padding:44px 0 34px;
+  }
+  .doc-type{
+    font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px;
+  }
+  h1{
+    font-family:"IBM Plex Serif", Georgia, serif;
+    font-size:clamp(30px, 5.4vw, 44px);
+    line-height:1.18; font-weight:700; letter-spacing:-.01em;
+    margin:0 0 14px; max-width:22ch;
+  }
+  .subtitle{
+    font-family:"IBM Plex Serif", Georgia, serif;
+    font-size:clamp(17px, 2.6vw, 20px); line-height:1.5; font-style:italic;
+    color:var(--ink-2); margin:0 0 26px; max-width:58ch;
+  }
+  .byline{
+    display:flex; flex-wrap:wrap; gap:8px 28px;
+    border-top:1px solid var(--line-strong); padding-top:18px;
+    font-size:15px; color:var(--ink-2);
+  }
+  .byline strong{color:var(--ink); font-weight:600}
+  .byline a{white-space:nowrap}
+
+  .keyfacts{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:0;
+    border:1px solid var(--line-strong); margin:28px 0 0; background:var(--bg);
+  }
+  .keyfacts div{padding:14px 18px}
+  .keyfacts div + div{border-left:1px solid var(--line)}
+  .keyfacts dt{font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 4px}
+  .keyfacts dd{margin:0; font-size:15px; font-weight:600; line-height:1.4}
+  .keyfacts dd span{display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; margin-top:2px}
+  @media (max-width:640px){
+    .keyfacts{grid-template-columns:1fr}
+    .keyfacts div + div{border-left:none; border-top:1px solid var(--line)}
+  }
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    position:sticky; top:0; z-index:10;
+    background:var(--bg); border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex; flex-wrap:wrap; gap:2px 4px; padding-top:10px; padding-bottom:10px}
+  nav.toc a{
+    font-size:13.5px; font-weight:500; color:var(--ink-2); text-decoration:none;
+    padding:8px 10px; min-height:36px; display:inline-flex; align-items:center;
+  }
+  nav.toc a:hover{color:var(--accent); text-decoration:underline}
+
+  /* ---------- Sections ---------- */
+  main{padding:12px 0 20px}
+  section{padding:34px 0 8px; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin:0 0 6px}
+  .sec-num{
+    font-family:"IBM Plex Mono", monospace; font-size:14px; font-weight:500;
+    color:var(--accent); flex:none;
+  }
+  h2{
+    font-family:"IBM Plex Serif", Georgia, serif;
+    font-size:clamp(23px, 3.6vw, 29px); font-weight:700; line-height:1.25; margin:0;
+  }
+  .sec-lede{font-size:17.5px; color:var(--ink-2); margin:10px 0 18px; max-width:68ch}
+  h3{
+    font-size:18px; font-weight:700; margin:28px 0 8px; line-height:1.35;
+  }
+  h3 .tag{font-weight:500; color:var(--ink-3); font-size:14.5px}
+  p{margin:0 0 14px; max-width:72ch}
+  ul, ol{margin:0 0 16px; padding-left:24px; max-width:72ch}
+  li{margin-bottom:7px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600}
+  .small{font-size:14.5px; color:var(--ink-2)}
+  .mono{font-family:"IBM Plex Mono", monospace; font-size:.92em; color:var(--mono)}
+
+  /* Callout boxes — full border, no side accent */
+  .box{
+    border:1px solid var(--line-strong); background:var(--bg-card);
+    padding:18px 20px; margin:20px 0;
+  }
+  .box h4{margin:0 0 8px; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+  .box p:last-child{margin-bottom:0}
+  .box.benchmark{border-color:var(--accent); background:var(--accent-soft)}
+  .box.benchmark p{font-size:18px; line-height:1.55}
+  .box.benchmark strong{color:var(--accent-ink)}
+
+  /* Status chips */
+  .chip{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:2px 9px; border:1px solid currentColor; vertical-align:1px; white-space:nowrap;
+  }
+  .chip.good{color:var(--good); background:var(--good-bg)}
+  .chip.bad{color:var(--bad); background:var(--bad-bg)}
+  .chip.warn{color:var(--warn); background:var(--warn-bg)}
+  .chip.neutral{color:var(--ink-2); background:var(--bg-soft)}
+
+  /* Tables */
+  .table-wrap{margin:18px 0 22px; border:1px solid var(--line-strong)}
+  table{width:100%; border-collapse:collapse; font-size:15px; line-height:1.5}
+  caption{
+    text-align:left; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 14px 0;
+  }
+  th{
+    text-align:left; font-size:12.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--ink-2); background:var(--bg-soft);
+    padding:10px 14px; border-bottom:1px solid var(--line-strong);
+  }
+  td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td .sub{display:block; font-size:13.5px; color:var(--ink-3); margin-top:2px}
+  @media (max-width:640px){
+    table{font-size:14px}
+    th, td{padding:9px 10px}
+    td.num, th.num{white-space:normal}
+  }
+
+  /* Route blocks */
+  .route{border:1px solid var(--line-strong); margin:20px 0; background:var(--bg)}
+  .route-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px;
+    background:var(--bg-soft); border-bottom:1px solid var(--line);
+    padding:14px 20px;
+  }
+  .route-rank{font-family:"IBM Plex Mono", monospace; font-size:13px; font-weight:500; color:var(--accent)}
+  .route-head h3{margin:0; font-size:19px}
+  .route-cite{font-size:13.5px; color:var(--ink-3); margin-left:auto}
+  .route-body{padding:16px 20px 6px}
+  .route-body dl{margin:14px 0 16px; display:grid; grid-template-columns:150px 1fr; gap:6px 16px; font-size:15px}
+  .route-body dt{font-weight:600; color:var(--ink-2)}
+  .route-body dd{margin:0}
+  @media (max-width:640px){ .route-body dl{grid-template-columns:1fr; gap:2px} .route-body dd{margin-bottom:8px} }
+
+  /* Condition grid */
+  .conds{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0}
+  @media (max-width:640px){ .conds{grid-template-columns:1fr} }
+  .cond{border:1px solid var(--line-strong); padding:16px 18px; background:var(--bg-card)}
+  .cond .letter{
+    font-family:"IBM Plex Mono", monospace; font-weight:500; font-size:20px; color:var(--accent);
+  }
+  .cond h4{margin:4px 0 6px; font-size:16px}
+  .cond p{font-size:14.5px; margin:0; color:var(--ink-2)}
+  .cond.test{border-color:var(--accent); background:var(--accent-soft)}
+  .cond.test p{color:var(--ink)}
+
+  .go-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0}
+  @media (max-width:640px){ .go-grid{grid-template-columns:1fr} }
+  .go-box{border:1px solid var(--line-strong); padding:16px 18px}
+  .go-box h4{margin:0 0 10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase}
+  .go-box.go h4{color:var(--good)}
+  .go-box.nogo h4{color:var(--bad)}
+  .go-box ul{margin:0; padding-left:20px; font-size:14.5px}
+  .go-box li{margin-bottom:6px}
+
+  /* References */
+  .refs{list-style:none; padding:0; margin:14px 0 10px}
+  .refs li{
+    padding:11px 0; border-bottom:1px solid var(--line); margin:0;
+    display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
+  }
+  .refs li:last-child{border-bottom:none}
+  .refs .ref-main{font-weight:500}
+  .refs .ref-id{font-family:"IBM Plex Mono", monospace; font-size:13.5px; color:var(--mono)}
+
+  footer{
+    border-top:3px solid var(--accent); background:var(--bg-soft);
+    padding:30px 0 44px; margin-top:36px; font-size:14.5px; color:var(--ink-2);
+  }
+  footer p{max-width:72ch}
+  footer .fine{font-size:13.5px; color:var(--ink-3)}
+  @media print{
+    nav.toc{display:none}
+    body{font-size:12pt}
+    section{break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <div class="wrap">
+    <p class="doc-type">Research Briefing · December 3, 2026</p>
+    <h1>The Allergy Cure Pilot Program</h1>
+    <p class="subtitle">A test for a permanent, treatment-free cure for milk and egg allergy — the pilot experiment, the four research routes behind it, and where the work stands today.</p>
+    <div class="byline">
+      <span><strong>Caleb Mentzer</strong> — independent patient-researcher</span>
+      <span>Email: <a href="mailto:cm.calebmentzer@gmail.com">cm.calebmentzer@gmail.com</a></span>
+      <span>Phone: <a href="tel:+19893272818">(989) 327-2818</a></span>
+    </div>
+    <dl class="keyfacts">
+      <div>
+        <dt>The cure benchmark</dt>
+        <dd>Full serving tolerated<span>≥8,000 mg milk · ≥6,000–10,000 mg egg, after 12 months off all therapy</span></dd>
+      </div>
+      <div>
+        <dt>The pilot</dt>
+        <dd>Recall–Washout–Recall<span>Protocol Rev 3 · Project HLTH-20149 · Ex vivo only</span></dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>Protocol draft<span>Prepared for an academic allergy / immunology core — not yet sent, quoted, or approved</span></dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <a href="#goal">1 · The Goal</a>
+    <a href="#today">2 · Where Things Stand</a>
+    <a href="#lead">3 · The One Live Lead</a>
+    <a href="#routes">4 · Four Research Routes</a>
+    <a href="#pilot">5 · The Pilot Program</a>
+    <a href="#run">6 · How I Plan to Run It</a>
+    <a href="#outreach">7 · Outreach Status</a>
+    <a href="#references">8 · References</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= SECTION 1 ================= -->
+<section id="goal">
+  <div class="sec-head"><span class="sec-num">01</span><h2>The Goal</h2></div>
+  <p class="sec-lede">A permanent, treatment-free cure: a fix at the genetic or immune-system level, with no ongoing medicine, no maintenance dosing, and no ongoing therapy.</p>
+
+  <p>That bar is deliberately strict, and it rules out everything that exists today:</p>
+  <ul>
+    <li><strong>Oral immunotherapy (OIT)</strong> — works only with daily maintenance dosing.</li>
+    <li><strong>Omalizumab (anti-IgE)</strong> — ongoing threshold-raising management; FDA approved February 16, 2024.</li>
+    <li><strong>Remibrutinib (BTK inhibitor)</strong> — protection only while on the drug.</li>
+    <li><strong>SLIT and EPIT</strong> — sublingual and patch immunotherapy; both require ongoing dosing.</li>
+  </ul>
+  <p>As of December 2026, <strong>no established permanent, treatment-free cure for milk and egg anaphylaxis exists.</strong></p>
+  <p>The obstacle is the same in every route: long-lived allergen-specific <strong>memory B cells</strong> and IgE-producing <strong>plasma cells</strong> regenerate IgE once therapy or daily dosing stops. Any cure has to deal with that reservoir — not just suppress its output.</p>
+
+  <div class="box benchmark">
+    <h4>The cure benchmark</h4>
+    <p>Tolerate a full serving — <strong>at least 8,000&nbsp;mg of milk</strong> and <strong>at least 6,000–10,000&nbsp;mg of egg</strong> — after a <strong>12-month off-therapy window</strong>. Anything less is management, not a cure.</p>
+  </div>
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section id="today">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Where Things Stand Today</h2></div>
+  <p class="sec-lede">The best verified human results so far. Every one of them is either on-drug only, or helps a minority of patients after a short washout.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Verified results — existing approaches</caption>
+      <thead>
+        <tr><th style="width:30%">Approach</th><th>Result</th><th style="width:22%">Why it is not a cure</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Omalizumab — OUtMATCH Stage 1</strong><span class="sub">Wood et al., NEJM 2024</span></td>
+          <td><strong>66%</strong> of milk-allergic and <strong>67–68%</strong> of egg-allergic participants tolerated at least 1,000&nbsp;mg, vs <strong>10%</strong> and <strong>0%</strong> on placebo.</td>
+          <td>On-drug only.</td>
+        </tr>
+        <tr>
+          <td><strong>OUtMATCH Stage 2</strong><span class="sub">Omalizumab vs OIT, head to head</span></td>
+          <td><strong>36%</strong> on omalizumab vs <strong>19%</strong> on OIT reached the endpoint; <strong>29 of 59</strong> in the OIT arm discontinued.</td>
+          <td>On-treatment endpoint; high OIT dropout.</td>
+        </tr>
+        <tr>
+          <td><strong>Egg OIT — sustained unresponsiveness</strong><span class="sub">Burks 2012, NEJM · Kim 2020, JACI</span></td>
+          <td><strong>28%</strong> (Burks: 11/40 vs 0/15 placebo); up to <strong>43.5%</strong> (Kim: 10/23). The best off-therapy results any human modality has produced.</td>
+          <td>Still a minority, after a short washout.</td>
+        </tr>
+        <tr>
+          <td><strong>PREMO — probiotic + high-dose OIT</strong><span class="sub">Lloyd 2025, open-label</span></td>
+          <td><strong>55%</strong> egg and <strong>50%</strong> milk sustained unresponsiveness after an 8-week washout.</td>
+          <td><strong>45–65%</strong> had at least one moderate or severe adverse event.</td>
+        </tr>
+        <tr>
+          <td><strong>Milk OIT + omalizumab</strong><span class="sub">Wood, JACI 2016 · 57 participants</span></td>
+          <td>Sustained unresponsiveness <strong>48.1%</strong> vs <strong>35.7%</strong>.</td>
+          <td>p = 0.42 — not statistically significant.</td>
+        </tr>
+        <tr>
+          <td><strong>Remibrutinib — Phase 3</strong><span class="sub"><span class="mono">NCT07768371</span></span></td>
+          <td><span class="chip warn">Recruiting</span> Tests on-drug protection only. No Florida site — closest is Birmingham, Alabama.</td>
+          <td>Protection ends when the drug stops.</td>
+        </tr>
+        <tr>
+          <td><strong>Ligelizumab — Phase 3</strong><span class="sub"><span class="mono">NCT04984876</span></span></td>
+          <td><span class="chip bad">Terminated</span> Terminated by the sponsor.</td>
+          <td>Program ended.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Read together: the strongest off-therapy result in the literature (PREMO) still leaves roughly half of patients unprotected and carries a high adverse-event rate — and its washout was 8 weeks, not the 12 months the cure benchmark requires.</p>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section id="lead">
+  <div class="sec-head"><span class="sec-num">03</span><h2>The One Live Lead</h2></div>
+  <p class="sec-lede">One trial in the world is aimed at the reservoir itself rather than at suppressing what it produces.</p>
+  <p><strong>Regeneron trial <span class="mono">NCT06369467</span></strong> (verified on ClinicalTrials.gov and in Regeneron's materials) combines <strong>linvoseltamab</strong>, a BCMA bispecific antibody, with chronic <strong>dupilumab</strong>. BCMA is a marker on plasma cells — the long-lived cells that keep producing IgE. This is the only trial that directly attacks the plasma-cell reservoir instead of suppressing its output, and that is why it ranks first.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Trial facts — NCT06369467</caption>
+      <tbody>
+        <tr><td style="width:32%"><strong>Phase / size</strong></td><td>Phase 1 · 6 participants, ages 18–50</td></tr>
+        <tr><td><strong>Timeline</strong></td><td>May 17, 2024 → estimated completion August 31, 2027</td></tr>
+        <tr><td><strong>Enrollment</strong></td><td>Complete</td></tr>
+        <tr><td><strong>Allergens</strong></td><td>Milk and egg are both in the inclusion list</td></tr>
+        <tr><td><strong>Design</strong></td><td>Linvoseltamab (BCMA bispecific) alongside chronic dupilumab</td></tr>
+        <tr><td><strong>Results</strong></td><td>No published results on tolerance after stopping both drugs</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The honest caveats: it is a 6-person Phase 1 with no results yet, and chronic dupilumab is built into the design — so even a positive readout would need a post-cessation test before it could be called a cure by the benchmark in Section 1.</p>
+</section>
+
+<!-- ================= SECTION 4 ================= -->
+<section id="routes">
+  <div class="sec-head"><span class="sec-num">04</span><h2>The Four Research Routes, Ranked</h2></div>
+  <p class="sec-lede">Four distinct mechanisms that could, in principle, produce a permanent cure. Ranked by how directly each one attacks the memory B cell and plasma cell reservoir.</p>
+
+  <article class="route">
+    <div class="route-head">
+      <span class="route-rank">ROUTE 1</span>
+      <h3>Memory B Cell Plasticity (MBC2)</h3>
+      <span class="route-cite">Bruton et al., <em>Science Immunology</em>, Jan 2, 2026 · PMID 41481696 · <span class="chip good">Verified</span></span>
+    </div>
+    <div class="route-body">
+      <p>In mice, IL-4/IL-13 blockade <em>during recall</em> redirected IgE-fated memory B cells into long-lived IgG2c+ memory cells. The effect was IFN-γ-dependent and was sustained beyond the intervention; in human cells, the type-2 phenotype diminished. This is the finding the pilot program in Section 5 is built to test in human cells.</p>
+      <dl>
+        <dt>Druggable target</dt>
+        <dd>Dupilumab — already FDA-approved (IL-4Rα blockade).</dd>
+        <dt>Human evidence</dt>
+        <dd>So far negative: dupilumab alone in peanut allergy — only <strong>2 of 24</strong> passed a challenge (PMID 39673452); dupilumab + OIT — <strong>+20.2 percentage points</strong> over OIT alone (PMID 39673367).</dd>
+        <dt>The falsifier</dt>
+        <dd>Restoration of pathogenic IgE after complete drug withdrawal. If IgE comes back once the drug is gone, the cells were suppressed, not reprogrammed.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="route">
+    <div class="route-head">
+      <span class="route-rank">ROUTE 2</span>
+      <h3>Tolerogenic mRNA</h3>
+      <span class="route-cite">Xu et al., <em>ACS Nano</em> 2023 · PMID 36853930 · <span class="chip good">Verified</span></span>
+    </div>
+    <div class="route-body">
+      <p>A liver-targeted mRNA lipid nanoparticle (LNP) delivered peanut allergen epitopes to liver sinusoidal endothelial cells and induced FoxP3+ regulatory T cells. It worked both prophylactically <em>and</em> after sensitization in mice — prevention and reversal, at least in animals.</p>
+      <dl>
+        <dt>Lead contact</dt>
+        <dd>Dr. Andre Nel, UCLA. Conflict of interest, recorded: co-founder / equity holder in Westwood Biosciences and Nammi Therapeutics.</dd>
+        <dt>Obstacles</dt>
+        <dd>Established memory is harder to reverse than to prevent; LNP immunostimulation; HLA diversity across patients.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="route">
+    <div class="route-head">
+      <span class="route-rank">ROUTE 3</span>
+      <h3>Engineered Regulatory T Cells (BAR-Tregs)</h3>
+      <span class="route-cite">Abdeladhim et al., <em>Clinical Immunology</em> 2019 · PMID 31325629 · <span class="chip good">Paper verified</span></span>
+    </div>
+    <div class="route-body">
+      <p>Tregs engineered to carry a B-cell antibody receptor (BAR) protected already-sensitized mice from anaphylaxis. But the protection was temporary and shallow: reported durability was ~30 days for mouse Tregs and ~10 days for human Tregs before waning (durability figures as reported in the project record — not independently verified) — and there was <strong>no reduction in circulating allergen-specific IgE or IgG</strong>. The protection came from mast-cell suppression, not from erasing allergic memory.</p>
+      <dl>
+        <dt>Key obstacle</dt>
+        <dd>Tregs malfunction in allergic environments via the IL-4R–STAT6 axis (Noval Rivas 2015, PMID 25769611) — the same axis Route 1 targets.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="route">
+    <div class="route-head">
+      <span class="route-rank">ROUTE 4</span>
+      <h3>AAV Gene Immunotherapy</h3>
+      <span class="route-cite">Gonzalez-Visiedo et al., <em>Mol Ther Methods Clin Dev</em> 2022 · PMID 35990748 · <span class="chip good">Verified</span></span>
+    </div>
+    <div class="route-body">
+      <p>A single dose of AAV8-ovalbumin: only the ubiquitous EF1-α promoter mitigated established allergy. The headline number needs care — ~85% avoided the hypothermia endpoint ~4 weeks out <strong>only when the initial systemic challenge was omitted</strong>. That is not an 85% cure rate.</p>
+      <dl>
+        <dt>Top safety concern</dt>
+        <dd>Persistent allergen production inside an anaphylactic patient — a gene therapy that is hard to reverse if it goes wrong.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <h3>Cross-route synthesis</h3>
+  <ul>
+    <li>The <strong>IL-4Rα → STAT6 axis</strong> appears in Routes 1 and 3 and in the Regeneron trial — three independent lines converge on the same switch.</li>
+    <li><strong>Regulatory T cells</strong> are the common currency of Routes 2–4.</li>
+    <li>The <strong>liver</strong> is the tolerogenic organ for Routes 2 and 4.</li>
+    <li>Only <strong>Route 1</strong> directly attacks the plasma-cell reservoir.</li>
+  </ul>
+  <div class="box">
+    <h4>Hypothesis — not validated</h4>
+    <p>A future cure may be a <strong>sequence</strong>, not a single drug: deplete the reservoir, reprogram the memory, install regulation.</p>
+  </div>
+</section>
+
+<!-- ================= SECTION 5 ================= -->
+<section id="pilot">
+  <div class="sec-head"><span class="sec-num">05</span><h2>The Pilot Program — the Experiment</h2></div>
+  <p class="sec-lede">The Recall–Washout–Recall Pilot, Protocol Rev 3 (December 2, 2026) · Project HLTH-20149. Status: protocol draft for an academic allergy/immunology core — not yet sent, quoted, or approved.</p>
+
+  <div class="box">
+    <h4>The question</h4>
+    <p>After IL-4Rα blockade during an allergen recall, do adult milk- and egg-specific memory B cells <strong>stay reprogrammed</strong> once the drug is gone — or do they go back to making IgE?</p>
+    <p><strong>Hypothesis:</strong> blockade during the first recall redirects IgE-fated memory B cells (MBC2) away from IgE production, and the change persists after verified drug removal.</p>
+  </div>
+
+  <h3>How it works</h3>
+  <p>Everything is <strong>ex vivo</strong> — cells in a dish. No dosing, no food challenges, nobody receives an experimental product. PBMCs (blood immune cells) from adults with documented persistent milk <em>and</em> egg allergy are recalled with allergen under four conditions, per donor, per food. Each donor is their own control; milk and egg run as separate series.</p>
+
+  <div class="conds">
+    <div class="cond">
+      <span class="letter">A</span>
+      <h4>Untreated recall</h4>
+      <p>The baseline — what the cells do with no drug at all.</p>
+    </div>
+    <div class="cond">
+      <span class="letter">B</span>
+      <h4>Continuous blockade</h4>
+      <p>IL-4Rα blockade throughout — the on-drug control. IgE should fall here; that alone proves nothing about a cure.</p>
+    </div>
+    <div class="cond test">
+      <span class="letter">C</span>
+      <h4>Blockade → washout → recall — the test</h4>
+      <p>Blockade during the first recall, then verified washout, then a second recall with no drug present. If IgE stays low here, that is reprogramming. If it rebounds, it was suppression only.</p>
+    </div>
+    <div class="cond">
+      <span class="letter">D</span>
+      <h4>Sham washout — the key control</h4>
+      <p>Untreated first recall, the same wash, then a second recall. This is what makes C interpretable: if IgE also drops in D, the drop is recall fatigue or the wash itself — not reprogramming.</p>
+    </div>
+  </div>
+
+  <p><strong>Primary endpoint, per food:</strong> newly produced allergen-specific IgE in culture supernatant on the second recall — condition C vs condition D. <strong>Success requires both foods.</strong></p>
+
+  <h3>Stage 0 — the cheap kill switch</h3>
+  <p>Before anything else, the lab must demonstrate measurable, repeatable milk- and egg-specific IgE recall in untreated cultures from <strong>3–5 donors</strong>. If that cannot be shown for both foods, the pilot stops — at the cost of qualification only. Stage 0 may use single-food donors; the full pilot needs dual-allergic donors (<strong>10–12 proposed</strong>).</p>
+
+  <h3>Washout verification — mandatory, both ways</h3>
+  <p>A "drug-free" second recall only counts if the drug is provably gone. Every counted donor requires <strong>both</strong>:</p>
+  <ul>
+    <li><strong>Direct:</strong> residual drug below the detection limit — with a spike-in check proving the assay can actually see the drug.</li>
+    <li><strong>Functional:</strong> IL-4Rα signaling recovery — e.g., IL-4-induced STAT6 phosphorylation or CD23 upregulation returns to the untreated level.</li>
+  </ul>
+  <p>Any donor whose washout cannot be verified by both methods is <strong>inconclusive, not negative</strong>.</p>
+
+  <h3>Clone tracking — required gate before any GO</h3>
+  <p>Banked samples must show the <em>same clones changed fate</em> — not that the responsive clones simply died. A drop in IgE caused by cell death is not reprogramming.</p>
+
+  <h3>Analysis rules</h3>
+  <ul>
+    <li>The <strong>donor</strong> (not the well) is the unit of analysis.</li>
+    <li>IgE is normalized per viable memory B cell.</li>
+    <li>Analytical vs biological thresholds are prespecified before data are seen.</li>
+    <li>Everything is reported — including negatives.</li>
+  </ul>
+
+  <div class="go-grid">
+    <div class="go-box go">
+      <h4>Go — all must hold</h4>
+      <ul>
+        <li>Post-washout suppression beats the prespecified threshold vs the sham-washout arm</li>
+        <li>For <strong>both</strong> milk and egg</li>
+        <li>Reproducibly across donors, with preserved viability and controls</li>
+        <li>Washout verified by both methods in every counted donor</li>
+        <li>Clone tracking shows fate change, not selective loss</li>
+      </ul>
+    </div>
+    <div class="go-box nogo">
+      <h4>No-go — any one is enough</h4>
+      <ul>
+        <li>IgE rebounds after withdrawal</li>
+        <li>The sham arm drops as much as the test arm</li>
+        <li>Clones died rather than changing fate</li>
+        <li>The result holds for only one food</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">Even a clean GO is evidence for an ex vivo mechanism only. It earns an independent replication cohort — nothing more.</p>
+
+  <h3>Milestones 00–05</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:12%">Step</th><th style="width:34%">Milestone</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">00</td><td><strong>Novelty audit</strong></td><td>Ask the original investigators whether the question is already answered. Highest-information, lowest-cost step.</td></tr>
+        <tr><td class="mono">01</td><td><strong>Assay feasibility</strong></td><td>Stage 0 — prove the recall can be measured at all.</td></tr>
+        <tr><td class="mono">02</td><td><strong>Post-withdrawal persistence</strong></td><td>The core C-vs-D test after verified washout.</td></tr>
+        <tr><td class="mono">03</td><td><strong>Mechanism discrimination</strong></td><td>Clone tracking: fate change vs selective loss.</td></tr>
+        <tr><td class="mono">04</td><td><strong>Independent replication</strong></td><td>A second cohort, ideally a second lab.</td></tr>
+        <tr><td class="mono">05</td><td><strong>Clinical translation</strong></td><td>Out of scope for this pilot.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What this pilot does <em>not</em> test</h3>
+  <ul>
+    <li><strong>Long-lived plasma cells</strong> — a separate reservoir, not sampled here.</li>
+    <li><strong>Tissue-resident memory</strong> — only circulating blood cells are sampled.</li>
+    <li><strong>Whether the effect is B-cell-intrinsic</strong> — a mixed-PBMC system cannot distinguish that from T-cell effects.</li>
+  </ul>
+  <p>Novelty is provisional, pending the full Bruton paper and asking the investigators directly (Milestone 00).</p>
+
+  <h3>Ethics &amp; deliverables</h3>
+  <p>The core's IRB approves the protocol, consent, recruitment, and specimens. No food challenges, no dosing, no self-experimentation, no medication changes. Deliverables from the core: locked protocol, ethics approval reference, donor-level de-identified dataset, analysis code, and a go/no-go memo. Timeline and cost are quoted by the core after feasibility review.</p>
+</section>
+
+<!-- ================= SECTION 6 ================= -->
+<section id="run">
+  <div class="sec-head"><span class="sec-num">06</span><h2>How I Plan to Run It — DIY-First</h2></div>
+  <p class="sec-lede">I am the thinking, design, analysis, and coordination lead. Labs do only the wet work I cannot do, and report results back. All work stays ex vivo — nothing goes into a person.</p>
+
+  <p><strong>The one bottleneck:</strong> where the work happens, and under whose IRB. Everything else is purchasable or buildable; that question gates the rest.</p>
+
+  <h3>Phase 0 — $0</h3>
+  <p>Free consultations with three cores, asking one question: <em>do you accept a sole-proprietor PI working with de-identified commercial PBMCs?</em></p>
+  <ul>
+    <li><strong>USC Norris</strong> Flow Cytometry &amp; Immune Monitoring Core (custom work quoted at $204/hr)</li>
+    <li><strong>University of Colorado Anschutz</strong> — HIMSR</li>
+    <li><strong>ImQuest BioSciences</strong></li>
+  </ul>
+
+  <h3>Cheapest verified path found so far</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th class="num">Cost</th><th style="width:36%">Note</th></tr></thead>
+      <tbody>
+        <tr><td>Sanguine allergy PBMCs</td><td class="num">$530 / vial</td><td rowspan="2">≈ <strong>$941 per donor delivered</strong>. No milk/egg donor confirmed in stock yet.</td></tr>
+        <tr><td>Shipping</td><td class="num">$411</td></tr>
+        <tr><td>Research-grade anti-IL-4Rα antibody (R&amp;D MAB230)</td><td class="num">$179</td><td>For dish work — not a prescription drug.</td></tr>
+        <tr><td>Home-built indirect ELISA (readout)</td><td class="num">$300–500</td><td>Parts estimate.</td></tr>
+        <tr><td><strong>Realistic Stage 0 total</strong></td><td class="num"><strong>$3,000–5,000</strong></td><td>The full pilot is a four-to-five-figure engagement at a contract lab — all quote-only.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Known blockers</h3>
+  <ul>
+    <li>No lab found yet has an individual-sponsor policy.</li>
+    <li>Nobody stocks characterized milk-and-egg PBMCs off the shelf.</li>
+    <li>No off-the-shelf assay measures allergen-specific IgE in supernatant, and no blocker is validated on human B cells — both need in-house validation.</li>
+  </ul>
+
+  <h3>Funding, ranked</h3>
+  <ol>
+    <li><strong>Experiment.com</strong> science crowdfunding — best fit; blocked until the IRB + lab partner questions are answered.</li>
+    <li><strong>Fiscal sponsor + GoFundMe + Food Allergy Fund Innovators grants</strong> — rolling; needs a PI partner.</li>
+    <li><strong>Form a company + NIH STTR</strong> — ~$323,000 Phase I; earliest money late 2027.</li>
+  </ol>
+  <p><strong>Kickstarter is not an option</strong> — it bans anything claiming to cure an illness. Experiment.com is the right platform instead. Venture capital (AllerFund, which invests specifically in food-allergy companies) is real but too early — it needs a company, pilot data, and a PI.</p>
+  <p>The worldwide group-project model is <strong>COVID Moonshot</strong>: open protocol, open data, labs donating work, consortium credit. The public home for that is <strong>The Cure Project</strong> — <a href="https://cmcalebm-blip.github.io/the-cure-project/">cmcalebm-blip.github.io/the-cure-project</a> — whose mission has expanded from milk + egg to curing all food allergies; milk + egg is the first proof case.</p>
+</section>
+
+<!-- ================= SECTION 7 ================= -->
+<section id="outreach">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Where the Outreach Stands</h2></div>
+  <p class="sec-lede">As of December 3, 2026. Ten inquiry emails sent December 2. Three replies received; follow-ups sent December 3.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Replies received</caption>
+      <thead><tr><th style="width:26%">Who</th><th style="width:14%">Replied</th><th>What they said</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Dr. Andre Nel</strong><span class="sub">UCLA — tolerogenic mRNA (Route 2)</span></td>
+          <td>Dec 2</td>
+          <td>Courteous acknowledgment; answered none of the five questions asked.</td>
+        </tr>
+        <tr>
+          <td><strong>Dr. Holden Maecker</strong><span class="sub">Stanford HIMC</span></td>
+          <td>Dec 2</td>
+          <td><span class="chip bad">Declined</span> HIMC does not do custom assays outside its standard menu and works almost exclusively with institutional researchers.</td>
+        </tr>
+        <tr>
+          <td><strong>PlasmaLab</strong><span class="sub">Serum supplier</span></td>
+          <td>Dec 2</td>
+          <td>Serum at $95/ml; needs an order form + shipping address. Did not answer the BSA / e204 question or send a sample list.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Follow-ups sent — Dec 3, ~10:20 AM</h3>
+  <ul>
+    <li><strong>To Nel:</strong> a one-question follow-up — post-cessation durability, and whether the approach extends to milk/egg.</li>
+    <li><strong>To PlasmaLab:</strong> a fresh, clean-subject email asking for the sample list and the BSA/e204 answer before any order.</li>
+    <li><strong>To Maecker:</strong> a thank-you, plus a referral ask for another core.</li>
+  </ul>
+
+  <h3>Still awaiting a reply</h3>
+  <ul>
+    <li><strong>Koenig</strong> (McMaster) — first pitch sent Dec 2; follow-up due Wednesday, Dec 9.</li>
+    <li><strong>Bruton / Jordana</strong> — emailed Dec 2; follow-up after Dec 9.</li>
+    <li><strong>Regeneron, COUR Pharmaceuticals, Dr. Herzog</strong> — nudges due ~Dec 9–10.</li>
+    <li><strong>Dr. David Scott</strong> (USUHS, engineered Tregs) — email blocked by his institution; phone call scheduled today, Dec 3, ~3:00 PM, at <a href="tel:+13012953618">(301) 295-3618</a>.</li>
+  </ul>
+
+  <div class="box">
+    <h4>The parallel track</h4>
+    <p><strong>PI adoption remains the cheapest path:</strong> a partnered principal investigator solves the lab, IRB, and funding problems in one move. The DIY-first plan and PI adoption run in parallel — not either/or.</p>
+  </div>
+</section>
+
+<!-- ================= SECTION 8 ================= -->
+<section id="references">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Key References</h2></div>
+  <ul class="refs">
+    <li><span class="ref-main">Bruton et al., <em>Science Immunology</em> 2026 — memory B cell plasticity (Route 1)</span><a class="ref-id" href="https://pubmed.ncbi.nlm.nih.gov/41481696/">PMID 41481696</a></li>
+    <li><span class="ref-main">Koenig et al., <em>Science Translational Medicine</em> 2024</span><a class="ref-id" href="https://pubmed.ncbi.nlm.nih.gov/38324637/">PMID 38324637</a></li>
+    <li><span class="ref-main">Wood et al., <em>NEJM</em> 2024 — OUtMATCH</span><a class="ref-id" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11193494/">PMC11193494</a></li>
+    <li><span class="ref-main">Xu et al., <em>ACS Nano</em> 2023 — tolerogenic mRNA (Route 2)</span><a class="ref-id" href="https://pubmed.ncbi.nlm.nih.gov/36853930/">PMID 36853930</a></li>
+    <li><span class="ref-main">Abdeladhim et al., <em>Clinical Immunology</em> 2019 — BAR-Tregs (Route 3)</span><a class="ref-id" href="https://pubmed.ncbi.nlm.nih.gov/31325629/">PMID 31325629</a></li>
+    <li><span class="ref-main">Gonzalez-Visiedo et al., <em>Mol Ther Methods Clin Dev</em> 2022 — AAV (Route 4)</span><a class="ref-id" href="https://pubmed.ncbi.nlm.nih.gov/35990748/">PMID 35990748</a></li>
+    <li><span class="ref-main">Regeneron — linvoseltamab + dupilumab trial</span><a class="ref-id" href="https://clinicaltrials.gov/study/NCT06369467">NCT06369467</a></li>
+    <li><span class="ref-main">Remibrutinib — Phase 3</span><a class="ref-id" href="https://clinicaltrials.gov/study/NCT07768371">NCT07768371</a></li>
+    <li><span class="ref-main">Project record — HLTH-20149, PR #4007</span><a class="ref-id" href="https://github.com/Okidoki9903/unsolved-science/pull/4007">github.com/Okidoki9903/unsolved-science/pull/4007</a></li>
+  </ul>
+  <p class="small">Additional PMIDs cited in the text: dupilumab in peanut allergy — 39673452; dupilumab + OIT — 39673367; Noval Rivas 2015 (Treg IL-4R–STAT6) — 25769611.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Prepared December 3, 2026</strong> by Caleb Mentzer, independent patient-researcher · <a href="mailto:cm.calebmentzer@gmail.com">cm.calebmentzer@gmail.com</a> · <a href="tel:+19893272818">(989) 327-2818</a></p>
+    <p class="fine">This is a research briefing, not medical advice. All work described is laboratory work on donated blood cells; no participant receives an experimental product, undergoes a food challenge, or changes any medication. Claims are drawn from the project documents behind this briefing; claims verified against primary sources are labeled “Verified” where they appear, and partner-reported claims are labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>
